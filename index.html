@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JM WHIPS | Jakub Miřiňovský – Ručně pletené biče z paracordu</title>
+    
+    <!-- Google Fonts: Playfair Display (elegantní patkové písmo) a Inter (čisté bezpatkové písmo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS pro moderní responzivní design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurace barev a písem pro Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#141210',      /* Hluboká uhlově černá / tmavě hnědá */
+                        espresso: '#1E1B18',      /* O něco světlejší tmavá pro karty */
+                        parchment: '#F5F1EB',     /* Teplá krémová / pergamenová */
+                        sand: '#E6DFD3',          /* Jemná písková pro ohraničení */
+                        cognac: '#A66E38',        /* Barva přírodní kůže / koňaku */
+                        cognacHover: '#8C5A2B',   /* Tmavší koňaková při najetí myší */
+                        olive: '#5C5B4F',         /* Tlumená olivová/šedá pro detaily */
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Jemný vzor pletení na pozadí pro řemeslný nádech */
+        .braid-pattern {
+            background-image: radial-gradient(rgba(166, 110, 56, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(166, 110, 56, 0.08) 1px, #141210 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Plynulé přechody obrázků v galerii */
+        .gallery-card img {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Skrytí posuvníku při otevřeném modálním okně */
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-parchment text-charcoal font-sans antialiased selection:bg-cognac selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- HLAVIČKA A NAVIGACE                                                   -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-white/10 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- ========================================================= -->
+                <!-- MÍSTO PRO VAŠE BUDOUCÍ LOGO                               -->
+                <!-- Až budete mít hotové logo (např. logo.png nebo logo.svg),  -->
+                <!-- odkomentujte řádek <img> níže a smažte blok <div> vedle.   -->
+                <!-- ========================================================= -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- <img src="logo.png" alt="JM WHIPS Logo" class="h-12 w-auto object-contain"> -->
+                    
+                    <!-- Dočasné textové logo s minimalistickým symbolem biče/uzlu -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full border border-cognac/60 flex items-center justify-center text-cognac group-hover:bg-cognac group-hover:text-parchment transition-colors">
+                            <!-- Minimalistická ikona šlehu / smyčky biče -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 18C4 12 10 12 12 8C14 4 19 4 20 8C21 12 15 15 11 16C7 17 5 19 4 20"/>
+                                <path d="M18 6L21 3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-parchment block leading-none">JM WHIPS</span>
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-cognac block mt-1">Jakub Miřiňovský</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Hlavní navigace (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#o-mne" data-i18n="nav_about" class="text-sm font-medium text-parchment/80 hover:text-cognac transition-colors">O mně</a>
+                    <a href="#galerie" data-i18n="nav_gallery" class="text-sm font-medium text-parchment/80 hover:text-cognac transition-colors">Galerie bičů</a>
+                    <a href="#remeslo" data-i18n="nav_craft" class="text-sm font-medium text-parchment/80 hover:text-cognac transition-colors">Řemeslo & Materiál</a>
+                    <a href="#kontakt" data-i18n="nav_contact" class="text-sm font-medium text-parchment/80 hover:text-cognac transition-colors">Kontakt</a>
+                </nav>
+
+                <!-- Přepínač jazyků (CZ | EN) a tlačítko mobilního menu -->
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center bg-espresso rounded-full p-1 border border-white/10" role="group" aria-label="Výběr jazyka">
+                        <button id="btn-lang-cs" onclick="setLanguage('cs')" class="px-3 py-1 rounded-full text-xs font-semibold transition-all bg-cognac text-white">
+                            CZ
+                        </button>
+                        <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-semibold transition-all text-parchment/70 hover:text-white">
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Tlačítko pro mobilní menu -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-parchment/80 hover:text-white hover:bg-white/5 focus:outline-none" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rozbalovací mobilní navigace -->
+        <div id="mobile-menu" class="hidden md:hidden bg-espresso border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#o-mne" onclick="closeMobileMenu()" data-i18n="nav_about" class="block px-3 py-2.5 rounded-lg text-base font-medium text-parchment/90 hover:bg-white/5 hover:text-cognac">O mně</a>
+            <a href="#galerie" onclick="closeMobileMenu()" data-i18n="nav_gallery" class="block px-3 py-2.5 rounded-lg text-base font-medium text-parchment/90 hover:bg-white/5 hover:text-cognac">Galerie bičů</a>
+            <a href="#remeslo" onclick="closeMobileMenu()" data-i18n="nav_craft" class="block px-3 py-2.5 rounded-lg text-base font-medium text-parchment/90 hover:bg-white/5 hover:text-cognac">Řemeslo & Materiál</a>
+            <a href="#kontakt" onclick="closeMobileMenu()" data-i18n="nav_contact" class="block px-3 py-2.5 rounded-lg text-base font-medium text-parchment/90 hover:bg-white/5 hover:text-cognac">Kontakt</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ÚVODNÍ OBRAZOVKA (HERO SEKCE)                                         -->
+    <!-- ===================================================================== -->
+    <section class="relative min-h-[88vh] flex items-center justify-center bg-charcoal braid-pattern text-parchment pt-20 overflow-hidden">
+        <!-- Jemné ambientní podsvícení -->
+        <div class="absolute inset-0 bg-gradient-to-b from-charcoal/40 via-charcoal/80 to-charcoal pointer-events-none"></div>
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cognac/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-cognac/30 text-cognac text-xs uppercase tracking-[0.2em] mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-cognac"></span>
+                <span data-i18n="hero_badge">Ruční výroba • Česká republika</span>
+            </div>
+
+            <h1 data-i18n="hero_title" class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6 text-parchment">
+                Precizní ruční práce<br>v každém uzlu
+            </h1>
+
+            <p data-i18n="hero_subtitle" class="text-base sm:text-lg md:text-xl text-parchment/75 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                Zakázkové biče pletené z prvotřídního paracordu. Spojení tradičního bičařského řemesla, dokonalého vyvážení a moderní odolnosti.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#galerie" data-i18n="hero_cta_primary" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cognac hover:bg-cognacHover text-white font-medium text-sm tracking-wide transition-all shadow-lg shadow-cognac/20">
+                    Prohlédnout tvorbu
+                </a>
+                <a href="#o-mne" data-i18n="hero_cta_secondary" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-parchment font-medium text-sm tracking-wide transition-all">
+                    Příběh značky
+                </a>
+            </div>
+        </div>
+
+        <!-- Dekorativní oddělovač dole -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-parchment/30 animate-bounce">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKCE: O MNĚ (JAKUB MIŘIŇOVSKÝ)                                       -->
+    <!-- ===================================================================== -->
+    <section id="o-mne" class="py-20 sm:py-28 bg-parchment">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Levá strana: Portrétní fotografie řemeslníka -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl bg-espresso aspect-[4/5] border border-sand">
+                        <!-- TIP: Zde nahraďte 'src' za reálnou fotku Jakuba při práci (např. 'images/jakub.jpg') -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1516962080544-eac695b93791?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x1000/1E1B18/F5F1EB?text=Jakub+Mirinovsky'"
+                            alt="Jakub Miřiňovský - JM Whips" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 text-parchment">
+                            <p class="font-serif text-lg font-semibold">Jakub Miřiňovský</p>
+                            <p data-i18n="about_photo_caption" class="text-xs text-parchment/80 uppercase tracking-wider mt-0.5">Zakladatel & tvůrce JM WHIPS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pravá strana: Příběh a filozofie -->
+                <div class="lg:col-span-7">
+                    <span data-i18n="about_eyebrow" class="text-cognac font-semibold text-xs uppercase tracking-[0.2em] block mb-3">
+                        Za značkou JM WHIPS
+                    </span>
+                    <h2 data-i18n="about_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-6 leading-tight">
+                        Trpělivost, pevný úchop a radost z poctivého řemesla
+                    </h2>
+                    
+                    <div class="space-y-4 text-charcoal/80 text-base sm:text-lg leading-relaxed">
+                        <p data-i18n="about_p1">
+                            Jmenuji se Jakub Miřiňovský a pletení bičů z paracordu se pro mě stalo vášní, při které se potkává naprosté soustředění s úctou k tradičnímu bičařskému řemeslu. Každý bič začíná jako klubko desítek metrů padákové šňůry a postupně pod rukama získává svůj tvar, váhu i charakter.
+                        </p>
+                        <p data-i18n="about_p2">
+                            Při výrobě kladu důraz na precizní výstavbu vnitřních vrstev (břich) a přesné vyvážení, díky kterému bič plynule přenáší energii od rukojeti až po samotný šleh. Nejde jen o vzhled – každý kus musí skvěle padnout do ruky a spolehlivě fungovat.
+                        </p>
+                        <p data-i18n="about_p3" class="font-medium text-charcoal">
+                            Tento web slouží jako ukázka mé dosavadní tvorby. Od nového roku plánuji otevřít možnost zakázkové výroby na míru podle vašich představ.
+                        </p>
+                    </div>
+
+                    <!-- Rychlé statistiky / hodnoty -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-sand">
+                        <div>
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-cognac block">100%</span>
+                            <span data-i18n="stat_1" class="text-xs sm:text-sm text-olive mt-1 block">Ruční pletení</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-cognac block">12–24</span>
+                            <span data-i18n="stat_2" class="text-xs sm:text-sm text-olive mt-1 block">Pramenů v opletu</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-cognac block">550</span>
+                            <span data-i18n="stat_3" class="text-xs sm:text-sm text-olive mt-1 block">Type III Paracord</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKCE: GALERIE BIČŮ (INTERAKTIVNÍ UKÁZKA PRACÍ)                        -->
+    <!-- ===================================================================== -->
+    <section id="galerie" class="py-20 sm:py-28 bg-white border-y border-sand">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Hlavička galerie -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span data-i18n="gallery_eyebrow" class="text-cognac font-semibold text-xs uppercase tracking-[0.2em] block mb-3">
+                    Ukázka tvorby
+                </span>
+                <h2 data-i18n="gallery_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-4">
+                    Galerie bičů
+                </h2>
+                <p data-i18n="gallery_subtitle" class="text-charcoal/70 text-base sm:text-lg">
+                    Prohlédněte si výběr dokončených kusů. Kliknutím na vybraný bič zobrazíte detailní popis a technické parametry.
+                </p>
+            </div>
+
+            <!-- Filtrovací tlačítka -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="gallery-filters">
+                <button onclick="filterGallery('all')" data-filter="all" data-i18n="filter_all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-charcoal text-parchment">
+                    Všechny biče
+                </button>
+                <button onclick="filterGallery('bullwhip')" data-filter="bullwhip" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-parchment text-charcoal hover:bg-sand">
+                    Bullwhips
+                </button>
+                <button onclick="filterGallery('stockwhip')" data-filter="stockwhip" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-parchment text-charcoal hover:bg-sand">
+                    Stockwhips
+                </button>
+                <button onclick="filterGallery('snakewhip')" data-filter="snakewhip" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-parchment text-charcoal hover:bg-sand">
+                    Snakewhips
+                </button>
+            </div>
+
+            <!-- Mřížka karet (generuje se automaticky z JavaScriptu níže) -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Zde JavaScript vykreslí jednotlivé karty bičů -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKCE: ŘEMESLO A MATERIÁL (3 PILÍŘE KVALITY)                          -->
+    <!-- ===================================================================== -->
+    <section id="remeslo" class="py-20 sm:py-28 bg-charcoal text-parchment braid-pattern">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span data-i18n="craft_eyebrow" class="text-cognac font-semibold text-xs uppercase tracking-[0.2em] block mb-3">
+                    Konstrukce & Detaily
+                </span>
+                <h2 data-i18n="craft_title" class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-4">
+                    Co dělá dobrý bič
+                </h2>
+                <p data-i18n="craft_subtitle" class="text-parchment/70 text-base">
+                    Kvalita biče se skrývá především uvnitř. Každý kus je stavěn vrstvu po vrstvě pro maximální životnost a plynulý chod.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pilíř 1 -->
+                <div class="bg-espresso/90 border border-white/10 rounded-2xl p-8 hover:border-cognac/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-cognac/15 text-cognac flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="pillar1_title" class="font-serif text-xl font-semibold text-parchment mb-3">Paracord 550 Type III</h3>
+                    <p data-i18n="pillar1_desc" class="text-parchment/70 text-sm leading-relaxed">
+                        Používám výhradně kvalitní nylonový paracord s vysokou pevností v tahu. Na rozdíl od kůže nevyžaduje složitou údržbu, odolává vlhkosti a nabízí širokou paletu barevných kombinací.
+                    </p>
+                </div>
+
+                <!-- Pilíř 2 -->
+                <div class="bg-espresso/90 border border-white/10 rounded-2xl p-8 hover:border-cognac/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-cognac/15 text-cognac flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="pillar2_title" class="font-serif text-xl font-semibold text-parchment mb-3">Vyvážené jádro</h3>
+                    <p data-i18n="pillar2_desc" class="text-parchment/70 text-sm leading-relaxed">
+                        Ocelové jádro rukojeti a postupně se zužující vnitřní výplet zaručují plynulý přenos energie. Bič tak přirozeně roluje a přesně reaguje na pohyb zápěstí.
+                    </p>
+                </div>
+
+                <!-- Pilíř 3 -->
+                <div class="bg-espresso/90 border border-white/10 rounded-2xl p-8 hover:border-cognac/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-cognac/15 text-cognac flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="pillar3_title" class="font-serif text-xl font-semibold text-parchment mb-3">Válcování a voskování</h3>
+                    <p data-i18n="pillar3_desc" class="text-parchment/70 text-sm leading-relaxed">
+                        Po upletení je každý bič pečlivě vyválcován pro sjednocení opletu a ošetřen včelím či parafínovým voskem, který chrání vlákna a dodává biči správnou tuhost.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKCE: KONTAKT A NEZÁVAZNÝ DOTAZ                                      -->
+    <!-- ===================================================================== -->
+    <section id="kontakt" class="py-20 sm:py-28 bg-parchment">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-sand overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Levý sloupec: Kontaktní informace -->
+                    <div class="lg:col-span-5 bg-espresso text-parchment p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span data-i18n="contact_eyebrow" class="text-cognac font-semibold text-xs uppercase tracking-[0.2em] block mb-3">
+                                Spojme se
+                            </span>
+                            <h2 data-i18n="contact_title" class="font-serif text-3xl font-bold mb-4">
+                                Máte dotaz k mé tvorbě?
+                            </h2>
+                            <p data-i18n="contact_desc" class="text-parchment/75 text-sm leading-relaxed mb-8">
+                                Rád zodpovím vaše otázky ohledně pletení, použitých materiálů nebo budoucí možnosti výroby biče na míru od nového roku.
+                            </p>
+
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-cognac shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <!-- Zde doplňte reálný e-mail -->
+                                    <a href="mailto:info@jmwhips.cz" class="text-parchment/90 hover:text-cognac transition-colors">info@jmwhips.cz</a>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-cognac shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <span data-i18n="contact_location" class="text-parchment/90">Česká republika</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Odkazy na sociální sítě -->
+                        <div class="pt-8 mt-8 border-t border-white/10">
+                            <p data-i18n="contact_socials" class="text-xs uppercase tracking-wider text-parchment/50 mb-3">Sledujte průběh tvorby</p>
+                            <div class="flex items-center gap-3">
+                                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 hover:bg-cognac text-parchment flex items-center justify-center transition-colors">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                </a>
+                                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/5 hover:bg-cognac text-parchment flex items-center justify-center transition-colors">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pravý sloupec: Jednoduchý kontaktní formulář -->
+                    <div class="lg:col-span-7 p-8 sm:p-10">
+                        <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                            <div>
+                                <label for="name" data-i18n="form_name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Vaše jméno</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl bg-parchment/60 border border-sand focus:border-cognac focus:bg-white focus:outline-none transition-colors text-sm">
+                            </div>
+
+                            <div>
+                                <label for="email" data-i18n="form_email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Váš e-mail</label>
+                                <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl bg-parchment/60 border border-sand focus:border-cognac focus:bg-white focus:outline-none transition-colors text-sm">
+                            </div>
+
+                            <div>
+                                <label for="message" data-i18n="form_message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Zpráva</label>
+                                <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-parchment/60 border border-sand focus:border-cognac focus:bg-white focus:outline-none transition-colors text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" data-i18n="form_submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-cognac hover:bg-cognacHover text-white font-medium text-sm transition-colors shadow-md">
+                                Odeslat zprávu
+                            </button>
+
+                            <!-- Potvrzovací hláška po odeslání (místo alert okna) -->
+                            <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+                                <span data-i18n="form_success">Děkujeme za zprávu! Jakub se vám brzy ozve.</span>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PATIČKA (FOOTER)                                                      -->
+    <!-- ===================================================================== -->
+    <footer class="bg-charcoal text-parchment/60 py-10 border-t border-white/10 text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-serif font-bold text-parchment tracking-wider">JM WHIPS</span>
+                <span>— Jakub Miřiňovský</span>
+            </div>
+            <p data-i18n="footer_rights" class="text-xs text-center sm:text-right">
+                © 2026 JM WHIPS. Ručně pletené biče z paracordu. Všechna práva vyhrazena.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- DETAILNÍ MODÁLNÍ OKNO (LIGHTBOX) PRO DETAIL BIČE                      -->
+    <!-- ===================================================================== -->
+    <div id="whip-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-charcoal/85 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-sand relative animate-[fadeIn_0.2s_ease-out]">
+            
+            <!-- Zavřít tlačítko -->
+            <button onclick="closeWhipModal()" aria-label="Zavřít" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-charcoal/80 hover:bg-cognac text-white flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Fotografie v detailu -->
+                <div class="bg-espresso aspect-square md:aspect-auto">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Informace a parametry v detailu -->
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="modal-category" class="text-xs font-semibold uppercase tracking-[0.2em] text-cognac block mb-2"></span>
+                        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-4"></h3>
+                        <p id="modal-desc" class="text-charcoal/75 text-sm leading-relaxed mb-6"></p>
+
+                        <!-- Tabulka technických parametrů -->
+                        <div class="border-t border-sand pt-4 space-y-2.5 text-sm">
+                            <div class="flex justify-between">
+                                <span data-i18n="spec_length" class="text-olive">Délka:</span>
+                                <span id="modal-length" class="font-medium text-charcoal"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span data-i18n="spec_plaits" class="text-olive">Oplet:</span>
+                                <span id="modal-plaits" class="font-medium text-charcoal"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span data-i18n="spec_core" class="text-olive">Jádro:</span>
+                                <span id="modal-core" class="font-medium text-charcoal"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span data-i18n="spec_color" class="text-olive">Barevnost:</span>
+                                <span id="modal-color" class="font-medium text-charcoal"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-sand">
+                        <a href="#kontakt" onclick="closeWhipModal()" data-i18n="modal_inquire" class="block w-full text-center py-3 px-4 rounded-xl bg-charcoal hover:bg-cognac text-parchment text-sm font-medium transition-colors">
+                            Zeptat se na podobný kus
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: DATA GALERIE, PŘEKLADY (CZ/EN) A INTERAKTIVITA            -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =================================================================== */
+        /* 1. DATA PRO GALERII BIČŮ                                           */
+        /* Tady můžete velmi snadno přidávat nové biče nebo upravovat stávající.*/
+        /* Stačí zkopírovat jeden blok { ... }, vložit čárku a změnit texty.  */
+        /* =================================================================== */
+        const whipsData = [
+            {
+                id: 1,
+                category: 'bullwhip',
+                categoryLabel: { cs: 'Bullwhip', en: 'Bullwhip' },
+                title: { 
+                    cs: 'Klasický 8ft Bullwhip – Koňak & Černá', 
+                    en: 'Classic 8ft Bullwhip – Cognac & Black' 
+                },
+                shortDesc: { 
+                    cs: 'Univerzální délka pro přesné práskání i nácvik sestav. Pevný 16pramenný oplet.', 
+                    en: 'Versatile length for accurate cracking and target work. Tight 16-plait overlay.' 
+                },
+                fullDesc: { 
+                    cs: 'Ručně pletený 8stopý (cca 2,4 m) bullwhip s ocelovým jádrem rukojeti a dvěma pletenými vnitřními vrstvami (břichy). Skvěle vyvážený kus ošetřený včelím voskem pro hladký chod a dlouhou životnost.', 
+                    en: 'Hand-plaited 8-foot bullwhip featuring a steel handle core and two plaited bellies. Perfectly balanced and waxed with natural beeswax for smooth energy transfer and durability.' 
+                },
+                // TIP: Nahraďte URL za cestu k vaší fotce, např. 'images/bic-1.jpg'
+                image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
+                specs: {
+                    length: { cs: '8 ft (244 cm)', en: '8 ft (244 cm)' },
+                    plaits: { cs: '16 pramenů (16-plait)', en: '16-plait' },
+                    core: { cs: 'Ocelová tyč + 2 břicha', en: 'Steel rod + 2 bellies' },
+                    color: { cs: 'Koňaková hnědá / Černá', en: 'Cognac Brown / Black' }
+                }
+            },
+            {
+                id: 2,
+                category: 'stockwhip',
+                categoryLabel: { cs: 'Stockwhip', en: 'Stockwhip' },
+                title: { 
+                    cs: 'Australský Stockwhip 6ft – Pouštní písek', 
+                    en: 'Australian Stockwhip 6ft – Desert Sand' 
+                },
+                shortDesc: { 
+                    cs: 'Tradiční konstrukce s oddělenou rukojetí pro maximální švih a rychlost.', 
+                    en: 'Traditional separate-handle construction for maximum snap and speed.' 
+                },
+                fullDesc: { 
+                    cs: 'Australský stockwhip s pevnou rukojetí spojenou s tělem biče pomocí koženého keeperu. Ideální pro dynamické práskání oběma rukama a rychlé kombinace.', 
+                    en: 'Australian stockwhip featuring a rigid handle connected to the thong via a leather keeper. Ideal for dynamic two-handed cracking and fast combinations.' 
+                },
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80',
+                specs: {
+                    length: { cs: '6 ft tělo + 20" rukojeť', en: '6 ft thong + 20" handle' },
+                    plaits: { cs: '12 pramenů (12-plait)', en: '12-plait' },
+                    core: { cs: 'Sklolaminát + olověné jádro', en: 'Fiberglass + weighted core' },
+                    color: { cs: 'Písková / Tmavě hnědá', en: 'Desert Tan / Dark Brown' }
+                }
+            },
+            {
+                id: 3,
+                category: 'snakewhip',
+                categoryLabel: { cs: 'Snakewhip', en: 'Snakewhip' },
+                title: { 
+                    cs: 'Kompaktní Snakewhip 5ft – Lesní olivová', 
+                    en: 'Compact Snakewhip 5ft – Forest Olive' 
+                },
+                shortDesc: { 
+                    cs: 'Ohebný bič bez pevné rukojeti, který snadno sbalíte do batohu.', 
+                    en: 'Flexible whip without a rigid handle, easily coiled to fit into a pack.' 
+                },
+                fullDesc: { 
+                    cs: 'Snakewhip má vyvážené jádro po celé délce bez pevné tyče v rukojeti. Díky tomu je velmi skladný, překvapivě rychlý a skvěle se hodí na cesty nebo do menších prostor.', 
+                    en: 'This snakewhip features a weighted core throughout without a rigid handle rod. Easy to coil and carry, surprisingly fast, and great for travel or tighter spaces.' 
+                },
+                image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80',
+                specs: {
+                    length: { cs: '5 ft (152 cm)', en: '5 ft (152 cm)' },
+                    plaits: { cs: '16 pramenů (16-plait)', en: '16-plait' },
+                    core: { cs: 'Zatížené jádro (BBs)', en: 'Lead-shot loaded core' },
+                    color: { cs: 'Olivová / Uhlově černá', en: 'Olive Drab / Charcoal' }
+                }
+            },
+            {
+                id: 4,
+                category: 'bullwhip',
+                categoryLabel: { cs: 'Bullwhip', en: 'Bullwhip' },
+                title: { 
+                    cs: 'Dlouhý 10ft Bullwhip – Rustikální kaštan', 
+                    en: 'Long 10ft Bullwhip – Rustic Chestnut' 
+                },
+                shortDesc: { 
+                    cs: 'Pomalý, majestátní pohyb a hluboký zvukový efekt pro pokročilé.', 
+                    en: 'Slow, majestic roll-out and deep acoustic crack for experienced handlers.' 
+                },
+                fullDesc: { 
+                    cs: 'Desetistopý (3 metry) bullwhip vyžaduje klidnější vedení a odmění se nádhernou plynulou vlnou. Jemný 20pramenný oplet na rukojeti plynule přechází do 16 pramenů.', 
+                    en: 'A ten-foot bullwhip that rewards smooth timing with a gorgeous rolling loop. Fine 20-plait handle tapering seamlessly down to 16 plaits.' 
+                },
+                image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80',
+                specs: {
+                    length: { cs: '10 ft (305 cm)', en: '10 ft (305 cm)' },
+                    plaits: { cs: '20 / 16 pramenů', en: '20 / 16-plait' },
+                    core: { cs: '12" ocelové jádro + 2 břicha', en: '12" steel core + 2 bellies' },
+                    color: { cs: 'Kaštanová hnědá', en: 'Chestnut Brown' }
+                }
+            },
+            {
+                id: 5,
+                category: 'bullwhip',
+                categoryLabel: { cs: 'Bullwhip', en: 'Bullwhip' },
+                title: { 
+                    cs: 'Tréninkový 6ft Bullwhip – Černý diamant', 
+                    en: 'Target 6ft Bullwhip – Black Diamond' 
+                },
+                shortDesc: { 
+                    cs: 'Lehký a přesný bič ideální pro začátečníky i nácvik přesnosti.', 
+                    en: 'Light and accurate whip ideal for beginners and precision target practice.' 
+                },
+                fullDesc: { 
+                    cs: 'Kratší a velmi pohotový bullwhip s výrazným diamantovým vzorem na rukojeti a ozdobnými uzly (Turk’s head). Skvělá volba jako první kvalitní paracordový bič.', 
+                    en: 'A shorter, responsive bullwhip featuring an intricate diamond plait on the handle and decorative Turk’s head knots. A great choice for a first custom paracord whip.' 
+                },
+                image: 'https://images.unsplash.com/photo-1520697830682-bbb6e85e2b0b?auto=format&fit=crop&w=800&q=80',
+                specs: {
+                    length: { cs: '6 ft (183 cm)', en: '6 ft (183 cm)' },
+                    plaits: { cs: '16 pramenů (16-plait)', en: '16-plait' },
+                    core: { cs: '8" ocelové jádro + 2 břicha', en: '8" steel core + 2 bellies' },
+                    color: { cs: 'Černá / Stříbrná šedá', en: 'Black / Silver Grey' }
+                }
+            },
+            {
+                id: 6,
+                category: 'snakewhip',
+                categoryLabel: { cs: 'Signal / Snakewhip', en: 'Signal / Snakewhip' },
+                title: { 
+                    cs: 'Signal Whip 4.5ft – Přírodní režná', 
+                    en: 'Signal Whip 4.5ft – Natural Hemp Tone' 
+                },
+                shortDesc: { 
+                    cs: 'Minimalistický bič s pleteným koncem bez výměnného nástavce (fallu).', 
+                    en: 'Minimalist whip where the plaited body tapers directly into the cracker.' 
+                },
+                fullDesc: { 
+                    cs: 'Signal whip nemá klasický kožený či paracordový nástavec – samotné tělo biče se zužuje až do samotného práskače. Velmi rychlý, ostrý a čistý design.', 
+                    en: 'A signal whip has no separate fall—the plaited body itself tapers all the way down to the cracker. Extremely fast, crisp, and clean in design.' 
+                },
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+                specs: {
+                    length: { cs: '4.5 ft (137 cm)', en: '4.5 ft (137 cm)' },
+                    plaits: { cs: '12 pramenů (12-plait)', en: '12-plait' },
+                    core: { cs: 'Ocelové kuličky v jádru', en: 'Steel shot core' },
+                    color: { cs: 'Režná béžová / Káva', en: 'Natural Beige / Coffee' }
+                }
+            }
+        ];
+
+        /* =================================================================== */
+        /* 2. PŘEKLADOVÝ SLOVNÍK (ČEŠTINA / ANGLIČTINA)                        */
+        /* =================================================================== */
+        const translations = {
+            cs: {
+                nav_about: 'O mně',
+                nav_gallery: 'Galerie bičů',
+                nav_craft: 'Řemeslo & Materiál',
+                nav_contact: 'Kontakt',
+                hero_badge: 'Ruční výroba • Česká republika',
+                hero_title: 'Precizní ruční práce<br>v každém uzlu',
+                hero_subtitle: 'Zakázkové biče pletené z prvotřídního paracordu. Spojení tradičního bičařského řemesla, dokonalého vyvážení a moderní odolnosti.',
+                hero_cta_primary: 'Prohlédnout tvorbu',
+                hero_cta_secondary: 'Příběh značky',
+                about_photo_caption: 'Zakladatel & tvůrce JM WHIPS',
+                about_eyebrow: 'Za značkou JM WHIPS',
+                about_title: 'Trpělivost, pevný úchop a radost z poctivého řemesla',
+                about_p1: 'Jmenuji se Jakub Miřiňovský a pletení bičů z paracordu se pro mě stalo vášní, při které se potkává naprosté soustředění s úctou k tradičnímu bičařskému řemeslu. Každý bič začíná jako klubko desítek metrů padákové šňůry a postupně pod rukama získává svůj tvar, váhu i charakter.',
+                about_p2: 'Při výrobě kladu důraz na precizní výstavbu vnitřních vrstev (břich) a přesné vyvážení, díky kterému bič plynule přenáší energii od rukojeti až po samotný šleh. Nejde jen o vzhled – každý kus musí skvěle padnout do ruky a spolehlivě fungovat.',
+                about_p3: 'Tento web slouží jako ukázka mé dosavadní tvorby. Od nového roku plánuji otevřít možnost zakázkové výroby na míru podle vašich představ.',
+                stat_1: 'Ruční pletení',
+                stat_2: 'Pramenů v opletu',
+                stat_3: 'Type III Paracord',
+                gallery_eyebrow: 'Ukázka tvorby',
+                gallery_title: 'Galerie bičů',
+                gallery_subtitle: 'Prohlédněte si výběr dokončených kusů. Kliknutím na vybraný bič zobrazíte detailní popis a technické parametry.',
+                filter_all: 'Všechny biče',
+                card_detail_btn: 'Detail & parametry',
+                craft_eyebrow: 'Konstrukce & Detaily',
+                craft_title: 'Co dělá dobrý bič',
+                craft_subtitle: 'Kvalita biče se skrývá především uvnitř. Každý kus je stavěn vrstvu po vrstvě pro maximální životnost a plynulý chod.',
+                pillar1_title: 'Paracord 550 Type III',
+                pillar1_desc: 'Používám výhradně kvalitní nylonový paracord s vysokou pevností v tahu. Na rozdíl od kůže nevyžaduje složitou údržbu, odolává vlhkosti a nabízí širokou paletu barevných kombinací.',
+                pillar2_title: 'Vyvážené jádro',
+                pillar2_desc: 'Ocelové jádro rukojeti a postupně se zužující vnitřní výplet zaručují plynulý přenos energie. Bič tak přirozeně roluje a přesně reaguje na pohyb zápěstí.',
+                pillar3_title: 'Válcování a voskování',
+                pillar3_desc: 'Po upletení je každý bič pečlivě vyválcován pro sjednocení opletu a ošetřen včelím či parafínovým voskem, který chrání vlákna a dodává biči správnou tuhost.',
+                contact_eyebrow: 'Spojme se',
+                contact_title: 'Máte dotaz k mé tvorbě?',
+                contact_desc: 'Rád zodpovím vaše otázky ohledně pletení, použitých materiálů nebo budoucí možnosti výroby biče na míru od nového roku.',
+                contact_location: 'Česká republika',
+                contact_socials: 'Sledujte průběh tvorby',
+                form_name: 'Vaše jméno',
+                form_email: 'Váš e-mail',
+                form_message: 'Zpráva',
+                form_submit: 'Odeslat zprávu',
+                form_success: 'Děkujeme za zprávu! Jakub se vám brzy ozve.',
+                footer_rights: '© 2026 JM WHIPS. Ručně pletené biče z paracordu. Všechna práva vyhrazena.',
+                spec_length: 'Délka:',
+                spec_plaits: 'Oplet:',
+                spec_core: 'Jádro:',
+                spec_color: 'Barevnost:',
+                modal_inquire: 'Zeptat se na podobný kus'
+            },
+            en: {
+                nav_about: 'About',
+                nav_gallery: 'Whip Gallery',
+                nav_craft: 'Craft & Materials',
+                nav_contact: 'Contact',
+                hero_badge: 'Handcrafted • Czech Republic',
+                hero_title: 'Precision craftsmanship<br>in every plait',
+                hero_subtitle: 'Custom whips hand-plaited from high-grade paracord. A blend of traditional whipmaking heritage, perfect balance, and modern durability.',
+                hero_cta_primary: 'Explore the Work',
+                hero_cta_secondary: 'Our Story',
+                about_photo_caption: 'Founder & Maker at JM WHIPS',
+                about_eyebrow: 'Behind JM WHIPS',
+                about_title: 'Patience, a firm grip, and pride in honest craftsmanship',
+                about_p1: 'My name is Jakub Miřiňovský, and plaiting paracord whips has become a true passion where deep focus meets respect for traditional whipmaking. Every whip begins as dozens of meters of parachute cord, gradually taking shape, weight, and character in my hands.',
+                about_p2: 'I place immense emphasis on building precise internal bellies and achieving exact balance, allowing energy to flow smoothly from the handle all the way to the cracker. It is not just about aesthetics—every whip must feel natural in the hand and perform reliably.',
+                about_p3: 'This site showcases my current portfolio. Starting in the new year, I plan to open custom orders tailored to your specifications.',
+                stat_1: 'Hand-plaited',
+                stat_2: 'Plait strands',
+                stat_3: 'Type III Paracord',
+                gallery_eyebrow: 'Portfolio',
+                gallery_title: 'Whip Gallery',
+                gallery_subtitle: 'Browse a selection of completed pieces. Click on any whip to view detailed specifications and construction notes.',
+                filter_all: 'All Whips',
+                card_detail_btn: 'Details & Specs',
+                craft_eyebrow: 'Construction & Details',
+                craft_title: 'What Makes a Great Whip',
+                craft_subtitle: 'True quality lies beneath the surface. Each piece is built layer by layer for maximum longevity and a fluid roll-out.',
+                pillar1_title: '550 Type III Paracord',
+                pillar1_desc: 'I use exclusively high-tensile nylon paracord. Unlike leather, it requires minimal maintenance, resists moisture, and allows for rich custom color combinations.',
+                pillar2_title: 'Balanced Core',
+                pillar2_desc: 'A steel handle core combined with tapered internal bellies ensures seamless energy transfer, allowing the whip to roll effortlessly with a flick of the wrist.',
+                pillar3_title: 'Rolling & Waxing',
+                pillar3_desc: 'Once plaited, every whip is thoroughly rolled to seat the strands and finished with natural wax to protect the fibers and provide ideal body and weight.',
+                contact_eyebrow: 'Get in Touch',
+                contact_title: 'Have a question about my work?',
+                contact_desc: 'Feel free to reach out with questions about whipmaking, materials, or upcoming custom commissions starting in the new year.',
+                contact_location: 'Czech Republic',
+                contact_socials: 'Follow the progress',
+                form_name: 'Your Name',
+                form_email: 'Your Email',
+                form_message: 'Message',
+                form_submit: 'Send Message',
+                form_success: 'Thank you for your message! Jakub will get back to you soon.',
+                footer_rights: '© 2026 JM WHIPS. Hand-plaited paracord whips. All rights reserved.',
+                spec_length: 'Length:',
+                spec_plaits: 'Overlay:',
+                spec_core: 'Core:',
+                spec_color: 'Colorway:',
+                modal_inquire: 'Inquire about a similar piece'
+            }
+        };
+
+        /* =================================================================== */
+        /* 3. LOGIKA APLIKACE (JAZYKY, FILTROVÁNÍ, MODÁLNÍ OKNO)                */
+        /* =================================================================== */
+        let currentLang = 'cs';
+        let currentFilter = 'all';
+
+        // Přepnutí jazyka
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Zvýraznění aktivního tlačítka jazyka
+            const btnCs = document.getElementById('btn-lang-cs');
+            const btnEn = document.getElementById('btn-lang-en');
+            if (lang === 'cs') {
+                btnCs.className = 'px-3 py-1 rounded-full text-xs font-semibold transition-all bg-cognac text-white';
+                btnEn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition-all text-parchment/70 hover:text-white';
+            } else {
+                btnEn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition-all bg-cognac text-white';
+                btnCs.className = 'px-3 py-1 rounded-full text-xs font-semibold transition-all text-parchment/70 hover:text-white';
+            }
+
+            // Překlad všech statických textů na stránce
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Překreslení galerie v novém jazyce
+            renderGallery();
+        }
+
+        // Vykreslení karet v galerii
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            const filteredWhips = currentFilter === 'all' 
+                ? whipsData 
+                : whipsData.filter(whip => whip.category === currentFilter);
+
+            filteredWhips.forEach(whip => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card group bg-parchment/50 rounded-2xl overflow-hidden border border-sand hover:border-cognac/50 hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer';
+                card.onclick = () => openWhipModal(whip.id);
+
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden bg-espresso">
+                        <img 
+                            src="${whip.image}" 
+                            onerror="this.src='https://placehold.co/800x600/1E1B18/F5F1EB?text=JM+WHIPS'"
+                            alt="${whip.title[currentLang]}" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-charcoal/85 text-parchment backdrop-blur-sm">
+                                ${whip.categoryLabel[currentLang]}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal group-hover:text-cognac transition-colors mb-2">
+                                ${whip.title[currentLang]}
+                            </h3>
+                            <p class="text-charcoal/70 text-sm leading-relaxed mb-4">
+                                ${whip.shortDesc[currentLang]}
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-sand flex items-center justify-between text-xs">
+                            <span class="text-olive font-medium">${whip.specs.length[currentLang]} • ${whip.specs.plaits[currentLang]}</span>
+                            <span class="text-cognac font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                ${translations[currentLang].card_detail_btn} →
+                            </span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtrování galerie
+        function filterGallery(category) {
+            currentFilter = category;
+            
+            // Aktualizace vzhledu aktivního tlačítka filtru
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-charcoal text-parchment';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-parchment text-charcoal hover:bg-sand';
+                }
+            });
+
+            renderGallery();
+        }
+
+        // Otevření modálního okna s detailem biče
+        function openWhipModal(id) {
+            const whip = whipsData.find(w => w.id === id);
+            if (!whip) return;
+
+            document.getElementById('modal-img').src = whip.image;
+            document.getElementById('modal-img').alt = whip.title[currentLang];
+            document.getElementById('modal-category').textContent = whip.categoryLabel[currentLang];
+            document.getElementById('modal-title').textContent = whip.title[currentLang];
+            document.getElementById('modal-desc').textContent = whip.fullDesc[currentLang];
+            
+            document.getElementById('modal-length').textContent = whip.specs.length[currentLang];
+            document.getElementById('modal-plaits').textContent = whip.specs.plaits[currentLang];
+            document.getElementById('modal-core').textContent = whip.specs.core[currentLang];
+            document.getElementById('modal-color').textContent = whip.specs.color[currentLang];
+
+            const modal = document.getElementById('whip-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('modal-open');
+        }
+
+        // Zavření modálního okna
+        function closeWhipModal() {
+            const modal = document.getElementById('whip-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('modal-open');
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'whip-modal') {
+                closeWhipModal();
+            }
+        }
+
+        // Zavření modálního okna klávesou Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeWhipModal();
+        });
+
+        // Mobilní menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Odeslání kontaktního formuláře (ukázková odezva)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            event.target.reset();
+            
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Inicializace stránky po načtení
+        window.addEventListener('DOMContentLoaded', () => {
+            setLanguage('cs');
+        });
+    </script>
+</body>
+</html>
